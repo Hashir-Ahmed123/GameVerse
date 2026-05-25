@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameVerse Community | Gaming Events & Esports Hub</title>
+    <meta name="description" content="Join GameVerse Community for esports tournaments, multiplayer gaming events, Discord discussions, and the latest gaming experiences.">
+    <meta name="keywords" content="gaming community, esports tournaments, discord gaming server, multiplayer games, gaming events">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="GameVerse Community | Gaming Events & Esports Hub">
+    <meta property="og:description" content="Join GameVerse Community for esports tournaments, multiplayer gaming events, Discord discussions, and the latest gaming experiences.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* ===== CSS RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-purple: #a855f7;
+            --neon-purple-dim: #7c3aed;
+            --neon-cyan: #06b6d4;
+            --neon-cyan-dim: #0891b2;
+            --neon-blue: #3b82f6;
+            --neon-green: #22c55e;
+            --neon-pink: #ec4899;
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #111118;
+            --bg-card: rgba(17, 17, 30, 0.7);
+            --bg-glass: rgba(255, 255, 255, 0.03);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-primary: #f0f0f5;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --glow-purple: 0 0 20px rgba(168, 85, 247, 0.4), 0 0 60px rgba(168, 85, 247, 0.15);
+            --glow-cyan: 0 0 20px rgba(6, 182, 212, 0.4), 0 0 60px rgba(6, 182, 212, 0.15);
+            --glow-blue: 0 0 20px rgba(59, 130, 246, 0.4), 0 0 60px rgba(59, 130, 246, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--neon-purple), var(--neon-cyan));
+            border-radius: 4px;
+        }
+
+        /* ===== UTILITY ===== */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--neon-cyan);
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 24px;
+            height: 2px;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff 0%, #c4b5fd 50%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-desc {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        /* ===== ANIMATED BACKGROUND GRID ===== */
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(168, 85, 247, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== FLOATING ORBS ===== */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+        }
+        .orb-1 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(168,85,247,0.3), transparent 70%);
+            top: -100px; right: -100px;
+            animation: orbFloat1 15s ease-in-out infinite;
+        }
+        .orb-2 {
+            width: 350px; height: 350px;
+            background: radial-gradient(circle, rgba(6,182,212,0.25), transparent 70%);
+            bottom: 20%; left: -80px;
+            animation: orbFloat2 18s ease-in-out infinite;
+        }
+        .orb-3 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(59,130,246,0.2), transparent 70%);
+            top: 50%; right: 10%;
+            animation: orbFloat3 20s ease-in-out infinite;
+        }
+
+        @keyframes orbFloat1 {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(-40px, 60px); }
+            66% { transform: translate(30px, -30px); }
+        }
+        @keyframes orbFloat2 {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(50px, -40px); }
+            66% { transform: translate(-30px, 50px); }
+        }
+        @keyframes orbFloat3 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-60px, -40px); }
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 0 24px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glass);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+
+        .navbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            z-index: 1001;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.2) 50%, transparent 60%);
+            animation: logoShine 3s ease-in-out infinite;
+        }
+
+        @keyframes logoShine {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+
+        .logo-icon i { color: #fff; width: 22px; height: 22px; position: relative; z-index: 1; }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.02em;
+        }
+
+        .logo-text span {
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            position: relative;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #fff;
+            background: rgba(168, 85, 247, 0.1);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 2px;
+            background: var(--neon-purple);
+            border-radius: 1px;
+            box-shadow: 0 0 8px var(--neon-purple);
+        }
+
+        .nav-cta {
+            font-family: 'Inter', sans-serif !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-purple-dim)) !important;
+            color: #fff !important;
+            padding: 8px 20px !important;
+            border-radius: 8px !important;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+            transition: all 0.25s ease !important;
+        }
+
+        .nav-cta:hover {
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.45) !important;
+            transform: translateY(-1px);
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan)) !important;
+        }
+
+        .nav-cta::after { display: none !important; }
+
+        /* Mobile Menu */
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 8px;
+            background: none;
+            border: none;
+        }
+
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .mobile-toggle.active span:nth-child(2) { opacity: 0; }
+        .mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(10, 10, 15, 0.97);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .mobile-menu a {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 12px 32px;
+            border-radius: 12px;
+            transition: all 0.25s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: #fff;
+            background: rgba(168, 85, 247, 0.1);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+        }
+
+        .hero-bg img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0.15;
+            filter: saturate(1.5) contrast(1.2);
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(10,10,15,0.4) 0%,
+                rgba(10,10,15,0.7) 50%,
+                var(--bg-primary) 100%
+            );
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px 6px 8px;
+            border-radius: 50px;
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            margin-bottom: 28px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--neon-purple);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero-badge-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            box-shadow: 0 0 8px var(--neon-green);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(32px, 6vw, 60px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+            animation: fadeInUp 0.8s 0.1s ease both;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--neon-purple) 0%, var(--neon-cyan) 50%, var(--neon-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 5s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero p {
+            font-size: clamp(15px, 2vw, 18px);
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin: 0 auto 36px;
+            line-height: 1.7;
+            animation: fadeInUp 0.8s 0.2s ease both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s 0.3s ease both;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, var(--neon-purple), #7c3aed);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.3), inset 0 1px 0 rgba(255,255,255,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before { left: 100%; }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(168, 85, 247, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+        }
+
+        .hero-stats {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 56px;
+            animation: fadeInUp 0.8s 0.4s ease both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .hero-stat-number span {
+            color: var(--neon-cyan);
+        }
+
+        .hero-stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: fadeInUp 0.8s 0.6s ease both;
+        }
+
+        .scroll-indicator span {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 32px;
+            background: linear-gradient(180deg, var(--neon-purple), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 1; height: 32px; }
+            50% { opacity: 0.3; height: 16px; }
+        }
+
+        /* ===== ABOUT / COMMUNITY ===== */
+        .about {
+            position: relative;
+            z-index: 1;
+            padding: 100px 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+
+        .about-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: saturate(1.2) contrast(1.1);
+            transition: transform 0.6s ease;
+        }
+
+        .about-image:hover img { transform: scale(1.05); }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        .about-image-glow {
+            position: absolute;
+            bottom: -2px;
+            left: 10%; right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-purple), var(--neon-cyan), transparent);
+            box-shadow: 0 0 20px var(--neon-purple);
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            transition: all 0.3s ease;
+        }
+
+        .about-feature:hover {
+            background: rgba(168, 85, 247, 0.05);
+            border-color: rgba(168, 85, 247, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .about-feature-icon {
+            width: 36px; height: 36px;
+            border-radius: 8px;
+            background: rgba(168, 85, 247, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .about-feature-icon i {
+            width: 18px; height: 18px;
+            color: var(--neon-purple);
+        }
+
+        .about-feature h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .about-feature p {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ===== GAMES SECTION ===== */
+        .games {
+            position: relative;
+            z-index: 1;
+            padding: 100px 0;
+        }
+
+        .games-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .games-header .section-desc { margin: 0 auto; }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .game-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            group: true;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(168, 85, 247, 0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(168, 85, 247, 0.1);
+        }
+
+        .game-card-image {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+        }
+
+        .game-card-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.6s ease;
+            filter: saturate(0.9);
+        }
+
+        .game-card:hover .game-card-image img {
+            transform: scale(1.1);
+            filter: saturate(1.3);
+        }
+
+        .game-card-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(10,10,15,0.95) 100%);
+        }
+
+        .game-card-genre {
+            position: absolute;
+            top: 12px; left: 12px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            z-index: 2;
+        }
+
+        .game-card-info {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 20px;
+            z-index: 2;
+        }
+
+        .game-card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .game-card-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: all 0.3s ease;
+        }
+
+        .game-card:hover .game-card-desc {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .game-card-players {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--neon-green);
+            font-weight: 500;
+        }
+
+        .game-card-players .dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            box-shadow: 0 0 6px var(--neon-green);
+        }
+
+        /* ===== EVENTS SECTION ===== */
+        .events {
+            position: relative;
+            z-index: 1;
+            padding: 100px 0;
+        }
+
+        .events-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .event-card {
+            border-radius: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(6, 182, 212, 0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(6, 182, 212, 0.08);
+        }
+
+        .event-card-image {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .event-card-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .event-card:hover .event-card-image img { transform: scale(1.08); }
+
+        .event-card-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(10,10,15,0.9) 100%);
+        }
+
+        .event-card-date {
+            position: absolute;
+            top: 12px; right: 12px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            text-align: center;
+            z-index: 2;
+        }
+
+        .event-card-date .day {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            line-height: 1;
+        }
+
+        .event-card-date .month {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+        }
+
+        .event-card-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-card-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--neon-purple);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
+        }
+
+        .event-card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .event-card-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .event-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        .event-card-slots {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .event-card-slots i { width: 14px; height: 14px; }
+
+        .btn-register {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--neon-cyan);
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-register:hover {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .btn-register i { width: 14px; height: 14px; }
+
+        /* ===== DISCORD / CONTACT SECTION ===== */
+        .contact {
+            position: relative;
+            z-index: 1;
+            padding: 100px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .discord-card {
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(88, 101, 242, 0.08), rgba(168, 85, 247, 0.08));
+            border: 1px solid rgba(88, 101, 242, 0.15);
+            padding: 48px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .discord-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(88, 101, 242, 0.08), transparent 50%);
+            pointer-events: none;
+        }
+
+        .discord-icon {
+            width: 72px; height: 72px;
+            border-radius: 20px;
+            background: rgba(88, 101, 242, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+
+        .discord-icon i { width: 36px; height: 36px; color: #5865F2; }
+
+        .discord-icon::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 24px;
+            border: 1px solid rgba(88, 101, 242, 0.2);
+            animation: discordPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes discordPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.08); opacity: 0.5; }
+        }
+
+        .discord-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .discord-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .discord-online {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--neon-green);
+            font-weight: 500;
+            margin-bottom: 28px;
+        }
+
+        .discord-online .dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            box-shadow: 0 0 8px var(--neon-green);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        .btn-discord {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            background: #5865F2;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 25px rgba(88, 101, 242, 0.3);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-discord:hover {
+            background: #4752c4;
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(88, 101, 242, 0.5);
+        }
+
+        .btn-discord i { width: 20px; height: 20px; }
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .social-link {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            text-decoration: none;
+        }
+
+        .social-link i { width: 18px; height: 18px; color: var(--text-secondary); }
+
+        .social-link:hover {
+            background: rgba(168, 85, 247, 0.1);
+            border-color: rgba(168, 85, 247, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .social-link:hover i { color: var(--neon-purple); }
+
+        /* Contact Form */
+        .contact-form-wrapper {
+            border-radius: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            padding: 40px;
+        }
+
+        .contact-form-wrapper h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.25s ease;
+            resize: vertical;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.08), 0 0 20px rgba(168, 85, 247, 0.1);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .form-group textarea { min-height: 120px; }
+
+        .btn-submit {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-submit:hover::before { left: 100%; }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn-submit i { width: 18px; height: 18px; }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            padding: 14px 24px;
+            border-radius: 12px;
+            background: rgba(17, 17, 30, 0.95);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4), 0 0 20px rgba(34, 197, 94, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--neon-green);
+            z-index: 9999;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast i { width: 20px; height: 20px; }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--border-glass);
+            padding: 60px 0 32px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-top: 16px;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-col ul a {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--neon-purple);
+            transform: translateX(4px);
+            display: inline-block;
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-glass);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-bottom p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-bottom-links a {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-bottom-links a:hover { color: var(--neon-purple); }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .games-grid { grid-template-columns: repeat(2, 1fr); }
+            .events-grid { grid-template-columns: repeat(2, 1fr); }
+            .events-grid .event-card:last-child { grid-column: 1 / -1; max-width: 50%; margin: 0 auto; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+
+            .hero-stats { gap: 24px; }
+            .hero-stat-number { font-size: 22px; }
+
+            .about-grid { grid-template-columns: 1fr; gap: 32px; }
+            .about-features { grid-template-columns: 1fr; }
+
+            .games-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+            .events-grid { grid-template-columns: 1fr; }
+            .events-grid .event-card:last-child { max-width: 100%; }
+
+            .events-header { flex-direction: column; align-items: flex-start; }
+
+            .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+            .discord-card { padding: 32px 24px; }
+            .contact-form-wrapper { padding: 28px; }
+
+            .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+            .footer-bottom { flex-direction: column; align-items: center; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .games-grid { grid-template-columns: 1fr; }
+            .game-card-image { aspect-ratio: 16/9; }
+            .hero-buttons { flex-direction: column; width: 100%; }
+            .hero-buttons a, .hero-buttons button { width: 100%; justify-content: center; }
+            .hero-stats { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Effects -->
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="#home" class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="gamepad-2"></i>
+                </div>
+                <span class="logo-text">Game<span>Verse</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#games">Games</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="nav-cta">Join Now</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home">Home</a>
+        <a href="#games">Games</a>
+        <a href="#events">Events</a>
+        <a href="#community">Community</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <img src="./HD-wallpaper-game-guys-hero-game-video-villain.jpg" alt="Futuristic gaming background with neon lights" loading="eager">
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <div class="hero-badge-dot"></div>
+                2,400+ Gamers Online Now
+            </div>
+            <h1>Join The Ultimate<br><span class="gradient-text">Gaming Community</span></h1>
+            <p>Connect with gamers, join tournaments, and explore the latest gaming events. Your next epic gaming moment starts here.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">
+                    <i data-lucide="message-circle"></i>
+                    Join Discord
+                </a>
+                <a href="#games" class="btn-secondary">
+                    <i data-lucide="controller"></i>
+                    Explore Games
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">15K<span>+</span></div>
+                    <div class="hero-stat-label">Members</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">200<span>+</span></div>
+                    <div class="hero-stat-label">Tournaments</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">50<span>+</span></div>
+                    <div class="hero-stat-label">Games</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">24<span>/7</span></div>
+                    <div class="hero-stat-label">Active</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About / Community Section -->
+    <section class="about" id="community">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <img src="./images (3).jfif" alt="Gamers playing together in an esports tournament" loading="lazy">
+                    <div class="about-image-glow"></div>
+                </div>
+                <div class="reveal reveal-delay-2">
+                    <div class="section-label">Our Community</div>
+                    <h2 class="section-title">Where Gamers Become Legends</h2>
+                    <p class="section-desc">GameVerse is more than just a community — it's a movement. We bring together passionate gamers from around the world to compete, collaborate, and create unforgettable gaming experiences in a welcoming and competitive environment.</p>
+                    <div class="about-features">
+                        <div class="about-feature reveal reveal-delay-1">
+                            <div class="about-feature-icon"><i data-lucide="swords"></i></div>
+                            <div>
+                                <h4>Multiplayer Gaming</h4>
+                                <p>Team up with players worldwide</p>
+                            </div>
+                        </div>
+                        <div class="about-feature reveal reveal-delay-2">
+                            <div class="about-feature-icon"><i data-lucide="trophy"></i></div>
+                            <div>
+                                <h4>Esports Tournaments</h4>
+                                <p>Compete for glory and prizes</p>
+                            </div>
+                        </div>
+                        <div class="about-feature reveal reveal-delay-3">
+                            <div class="about-feature-icon"><i data-lucide="heart-handshake"></i></div>
+                            <div>
+                                <h4>Friendly Environment</h4>
+                                <p>Toxic-free gaming space</p>
+                            </div>
+                        </div>
+                        <div class="about-feature reveal reveal-delay-4">
+                            <div class="about-feature-icon"><i data-lucide="radio"></i></div>
+                            <div>
+                                <h4>Live Events</h4>
+                                <p>Online discussions and streams</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section class="games" id="games">
+        <div class="container">
+            <div class="games-header reveal">
+                <div class="section-label">Featured Games</div>
+                <h2 class="section-title">Play What You Love</h2>
+                <p class="section-desc">Discover the most popular titles in our community. Jump into lobbies, find squads, and start your journey.</p>
+            </div>
+            <div class="games-grid">
+                <div class="game-card reveal reveal-delay-1">
+                    <div class="game-card-image">
+                        <img src="./valorant-listing-scaled.jpg" alt="Valorant tactical shooter game artwork" loading="lazy">
+                        <div class="game-card-genre">Tactical FPS</div>
+                    </div>
+                    <div class="game-card-info">
+                        <h3 class="game-card-title">Valorant</h3>
+                        <p class="game-card-desc">Precision tactical shooter with unique agent abilities and strategic teamplay.</p>
+                        <div class="game-card-players"><div class="dot"></div> 3,200 playing now</div>
+                    </div>
+                </div>
+                <div class="game-card reveal reveal-delay-2">
+                    <div class="game-card-image">
+                        <img src="./FortniteS4_HERO.jpg" alt="Fortnite battle royale game artwork" loading="lazy">
+                        <div class="game-card-genre">Battle Royale</div>
+                    </div>
+                    <div class="game-card-info">
+                        <h3 class="game-card-title">Fortnite</h3>
+                        <p class="game-card-desc">Build, battle, and survive in the ultimate battle royale experience.</p>
+                        <div class="game-card-players"><div class="dot"></div> 2,800 playing now</div>
+                    </div>
+                </div>
+                <div class="game-card reveal reveal-delay-3">
+                    <div class="game-card-image">
+                        <img src="./minecraft-hero-og.jpg" alt="Minecraft sandbox survival game artwork" loading="lazy">
+                        <div class="game-card-genre">Sandbox</div>
+                    </div>
+                    <div class="game-card-info">
+                        <h3 class="game-card-title">Minecraft</h3>
+                        <p class="game-card-desc">Explore infinite worlds, build anything you imagine, and survive together.</p>
+                        <div class="game-card-players"><div class="dot"></div> 1,950 playing now</div>
+                    </div>
+                </div>
+                <div class="game-card reveal reveal-delay-4">
+                    <div class="game-card-image">
+                        <img src="./images (4).jfif" alt="Call of Duty modern warfare game artwork" loading="lazy">
+                        <div class="game-card-genre">Action FPS</div>
+                    </div>
+                    <div class="game-card-info">
+                        <h3 class="game-card-title">Call of Duty</h3>
+                        <p class="game-card-desc">Fast-paced military combat across iconic multiplayer maps and modes.</p>
+                        <div class="game-card-players"><div class="dot"></div> 2,400 playing now</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events" id="events">
+        <div class="container">
+            <div class="events-header reveal">
+                <div>
+                    <div class="section-label">Upcoming Events</div>
+                    <h2 class="section-title">Compete & Win</h2>
+                    <p class="section-desc">Register for upcoming tournaments and gaming events. Show your skills and earn rewards.</p>
+                </div>
+            </div>
+            <div class="events-grid">
+                <div class="event-card reveal reveal-delay-1">
+                    <div class="event-card-image">
+                        <img src="./fcf87f46-ae45-4cc4-aa01-08da1f174290_1280_720.webp" alt="Valorant weekend tournament event banner" loading="lazy">
+                        <div class="event-card-date">
+                            <div class="day">28</div>
+                            <div class="month">Jun</div>
+                        </div>
+                    </div>
+                    <div class="event-card-body">
+                        <div class="event-card-tag"><i data-lucide="swords" style="width:12px;height:12px"></i> Tournament</div>
+                        <h3 class="event-card-title">Weekend Valorant Tournament</h3>
+                        <p class="event-card-desc">5v5 competitive tournament with double elimination bracket. Open to all skill levels with prize pool rewards.</p>
+                        <div class="event-card-footer">
+                            <div class="event-card-slots"><i data-lucide="users"></i> 32/64 slots filled</div>
+                            <a href="#contact" class="btn-register">Register Now <i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="event-card reveal reveal-delay-2">
+                    <div class="event-card-image">
+                        <img src="./large_News_header_image_1920px_challenges_ec3ae4b1b3.jpg" alt="Minecraft survival challenge event banner" loading="lazy">
+                        <div class="event-card-date">
+                            <div class="day">05</div>
+                            <div class="month">Jul</div>
+                        </div>
+                    </div>
+                    <div class="event-card-body">
+                        <div class="event-card-tag"><i data-lucide="shield" style="width:12px;height:12px"></i> Challenge</div>
+                        <h3 class="event-card-title">Minecraft Survival Challenge</h3>
+                        <p class="event-card-desc">Survive 7 days in hardcore mode with custom rules. Last player standing wins exclusive in-game rewards.</p>
+                        <div class="event-card-footer">
+                            <div class="event-card-slots"><i data-lucide="users"></i> 18/40 slots filled</div>
+                            <a href="#contact" class="btn-register">Register Now <i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="event-card reveal reveal-delay-3">
+                    <div class="event-card-image">
+                        <img src="./fortnite-battle-royale-chapter-7-season-2.webp" alt="Fortnite squad battle royale event banner" loading="lazy">
+                        <div class="event-card-date">
+                            <div class="day">12</div>
+                            <div class="month">Jul</div>
+                        </div>
+                    </div>
+                    <div class="event-card-body">
+                        <div class="event-card-tag"><i data-lucide="flame" style="width:12px;height:12px"></i> Battle</div>
+                        <h3 class="event-card-title">Fortnite Squad Battle</h3>
+                        <p class="event-card-desc">Form a 4-player squad and battle it out across 5 rounds. Top squads qualify for the season finals.</p>
+                        <div class="event-card-footer">
+                            <div class="event-card-slots"><i data-lucide="users"></i> 48/80 slots filled</div>
+                            <a href="#contact" class="btn-register">Register Now <i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="discord-card reveal">
+                    <div class="discord-icon">
+                        <i data-lucide="message-circle"></i>
+                    </div>
+                    <h3>Join Our Discord</h3>
+                    <p>Connect with 15,000+ gamers in our Discord server. Find teammates, join voice channels, and never miss an event update.</p>
+                    <div class="discord-online">
+                        <div class="dot"></div>
+                        2,400 members online
+                    </div>
+                    <a href="#" class="btn-discord" onclick="event.preventDefault(); showToast('Discord invite link copied!')">
+                        <i data-lucide="external-link"></i>
+                        Join Discord Server
+                    </a>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Twitter" onclick="event.preventDefault()"><i data-lucide="twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="YouTube" onclick="event.preventDefault()"><i data-lucide="youtube"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitch" onclick="event.preventDefault()"><i data-lucide="twitch"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram" onclick="event.preventDefault()"><i data-lucide="instagram"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper reveal reveal-delay-2">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm" novalidate>
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your gamer tag" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Tell us what's on your mind..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i data-lucide="send"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="logo">
+                        <div class="logo-icon">
+                            <i data-lucide="gamepad-2"></i>
+                        </div>
+                        <span class="logo-text">Game<span>Verse</span></span>
+                    </a>
+                    <p>The ultimate gaming community hub. Connect, compete, and conquer with gamers from around the world.</p>
+                    <div class="social-links" style="justify-content: flex-start; margin-top: 20px;">
+                        <a href="#" class="social-link" aria-label="Twitter" onclick="event.preventDefault()"><i data-lucide="twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="YouTube" onclick="event.preventDefault()"><i data-lucide="youtube"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitch" onclick="event.preventDefault()"><i data-lucide="twitch"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram" onclick="event.preventDefault()"><i data-lucide="instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#games">Games</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#community">Community</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Games</h4>
+                    <ul>
+                        <li><a href="#games">Valorant</a></li>
+                        <li><a href="#games">Fortnite</a></li>
+                        <li><a href="#games">Minecraft</a></li>
+                        <li><a href="#games">Call of Duty</a></li>
+                        <li><a href="#games">All Games</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#contact">Help Center</a></li>
+                        <li><a href="#contact">Report Bug</a></li>
+                        <li><a href="#contact">Partnerships</a></li>
+                        <li><a href="#contact">Sponsorships</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GameVerse Community. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#" onclick="event.preventDefault()">Privacy Policy</a>
+                    <a href="#" onclick="event.preventDefault()">Terms of Service</a>
+                    <a href="#" onclick="event.preventDefault()">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i data-lucide="check-circle"></i>
+        <span id="toastMessage">Message sent successfully!</span>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.scrollY;
+            if (currentScroll > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // ===== MOBILE MENU TOGGLE =====
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+
+        mobileToggle.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileToggle.classList.toggle('active', menuOpen);
+            mobileMenu.classList.toggle('open', menuOpen);
+            document.body.style.overflow = menuOpen ? 'hidden' : '';
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                mobileToggle.classList.remove('active');
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ===== ACTIVE NAV LINK ON SCROLL =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+
+        function updateActiveNav() {
+            const scrollY = window.scrollY + 100;
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                if (scrollY >= top && scrollY < top + height) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+
+        // ===== SCROLL REVEAL ANIMATIONS =====
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== CONTACT FORM HANDLING =====
+        const contactForm = document.getElementById('contactForm');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !email || !message) {
+                showToast('Please fill in all fields.', 'error');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showToast('Please enter a valid email address.', 'error');
+                return;
+            }
+
+            // Simulate form submission
+            const btn = contactForm.querySelector('.btn-submit');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i data-lucide="loader-2" style="width:18px;height:18px;animation:spin 1s linear infinite"></i> Sending...';
+            lucide.createIcons();
+
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                lucide.createIcons();
+                contactForm.reset();
+                showToast('Message sent successfully! We\'ll get back to you soon.');
+            }, 1500);
+        });
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // ===== TOAST NOTIFICATION =====
+        let toastTimeout;
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+
+            toastMessage.textContent = message;
+
+            if (type === 'error') {
+                toast.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+                toast.style.color = '#ef4444';
+                toast.style.boxShadow = '0 10px 40px rgba(0,0,0,0.4), 0 0 20px rgba(239, 68, 68, 0.1)';
+            } else {
+                toast.style.borderColor = 'rgba(34, 197, 94, 0.3)';
+                toast.style.color = '#22c55e';
+                toast.style.boxShadow = '0 10px 40px rgba(0,0,0,0.4), 0 0 20px rgba(34, 197, 94, 0.1)';
+            }
+
+            clearTimeout(toastTimeout);
+            toast.classList.add('show');
+
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+
+        // ===== SPIN ANIMATION FOR LOADER =====
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`;
+        document.head.appendChild(styleSheet);
+
+        // ===== SMOOTH SCROLL FOR ALL ANCHOR LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== COUNTER ANIMATION FOR HERO STATS =====
+        function animateCounters() {
+            const statNumbers = document.querySelectorAll('.hero-stat-number');
+            statNumbers.forEach(stat => {
+                const text = stat.textContent;
+                const match = text.match(/(\d[\d,]*)/);
+                if (!match) return;
+
+                const target = parseInt(match[1].replace(',', ''));
+                const suffix = text.replace(match[1], '');
+                const duration = 2000;
+                const startTime = performance.now();
+
+                function update(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 4);
+                    const current = Math.round(target * eased);
+                    stat.innerHTML = current.toLocaleString() + suffix.replace(/(\d)/g, '<span>$1</span>');
+                    if (progress < 1) requestAnimationFrame(update);
+                }
+
+                requestAnimationFrame(update);
+            });
+        }
+
+        // Trigger counter animation when hero is visible
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    heroObserver.disconnect();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) heroObserver.observe(heroStats);
+
+        // ===== PARALLAX EFFECT ON ORBS =====
+        window.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+            document.querySelector('.orb-1').style.transform = `translate(${x * 15}px, ${y * 15}px)`;
+            document.querySelector('.orb-2').style.transform = `translate(${x * -10}px, ${y * -10}px)`;
+            document.querySelector('.orb-3').style.transform = `translate(${x * 8}px, ${y * 8}px)`;
+        });
+    </script>
+</body>
+</html>
